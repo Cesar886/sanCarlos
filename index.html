@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante San Carlos — El sabor del norte de siempre</title>
+  <meta name="description" content="Restaurante San Carlos en Monterrey, N.L. Cocina regiomontana auténtica: cabrito, carne asada, arrachera. Más de 6,300 reseñas en Google. Av. Morones Prieto 2803 Pte." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --carbon:  #1a1008;
+      --carbon2: #231508;
+      --carbon3: #2e1c0e;
+      --ember:   #c8601a;
+      --ember2:  #e07030;
+      --gold:    #d4a847;
+      --gold2:   #f0c060;
+      --cream:   #f5ede0;
+      --cream2:  #fdf8f3;
+      --text-dark: #1a1008;
+      --text-light: #f5ede0;
+      --text-muted: #b8986a;
+      --radius: 4px;
+      --transition: 200ms ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--carbon);
+      color: var(--text-light);
+      overflow-x: hidden;
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Typography ───────────────────────────────── */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* ── Divider ──────────────────────────────────── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .ornament::before, .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--ember), transparent);
+    }
+    .ornament svg { flex-shrink: 0; }
+
+    /* ── Navbar ───────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background var(--transition), backdrop-filter var(--transition), box-shadow var(--transition);
+      padding: 1.5rem 0;
+    }
+
+    #navbar.scrolled {
+      background: rgba(26,16,8,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(200,96,26,0.2);
+      padding: 1rem 0;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--ember); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.85;
+      transition: opacity var(--transition), color var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    .nav-cta {
+      background: var(--ember);
+      color: #fff !important;
+      opacity: 1 !important;
+      padding: 0.55rem 1.3rem;
+      border-radius: var(--radius);
+      transition: background var(--transition) !important;
+    }
+
+    .nav-cta:hover { background: var(--ember2) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      transition: transform var(--transition), opacity var(--transition);
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 99;
+      background: rgba(26,16,8,0.97);
+      backdrop-filter: blur(16px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--cream);
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      color: var(--cream);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 40%;
+      transform: scale(1.06);
+      transition: transform 8s ease;
+    }
+
+    #hero.loaded .hero-bg { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,16,8,0.35) 0%,
+        rgba(26,16,8,0.55) 50%,
+        rgba(26,16,8,0.85) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(212,168,71,0.15);
+      border: 1px solid rgba(212,168,71,0.35);
+      border-radius: 100px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-badge svg { fill: var(--gold); }
+
+    .hero-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.0;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.6);
+    }
+
+    .hero-logo-text span { color: var(--gold); }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      color: var(--gold2);
+      letter-spacing: 0.08em;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--ember);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 20px rgba(200,96,26,0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--ember2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 30px rgba(200,96,26,0.5);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(245,237,224,0.4);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(212,168,71,0.07);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.6;
+      animation: bounce 2.4s ease-in-out infinite;
+    }
+
+    .hero-scroll span {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── Section Wrapper ──────────────────────────── */
+    .section {
+      padding: 7rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ── Stats bar ────────────────────────────────── */
+    #stats {
+      background: var(--carbon3);
+      border-top: 1px solid rgba(200,96,26,0.2);
+      border-bottom: 1px solid rgba(200,96,26,0.2);
+      padding: 2.5rem 1.5rem;
+    }
+
+    .stats-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item { padding: 0.5rem; }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* ── Nosotros ─────────────────────────────────── */
+    #nosotros {
+      background: var(--carbon2);
+    }
+
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .nosotros-img-wrap {
+      position: relative;
+    }
+
+    .nosotros-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 2px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .nosotros-img-accent {
+      position: absolute;
+      width: 55%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 4px solid var(--carbon2);
+      border-radius: 2px;
+      bottom: -2rem;
+      right: -2rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .nosotros-text p {
+      color: rgba(245,237,224,0.75);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--cream);
+    }
+
+    .feature-list li svg { flex-shrink: 0; color: var(--ember); }
+
+    /* ── Platillos ────────────────────────────────── */
+    #platillos {
+      background: var(--carbon);
+    }
+
+    .platillos-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .platillos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .dish-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      cursor: pointer;
+      group: true;
+    }
+
+    .dish-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    .dish-card:hover img { transform: scale(1.06); }
+
+    .dish-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,16,8,0.92) 0%, rgba(26,16,8,0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+
+    .dish-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 0.3rem;
+    }
+
+    .dish-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .dish-card-featured {
+      grid-column: span 2;
+    }
+
+    .dish-card-featured img { aspect-ratio: 16/7; }
+
+    /* ── Menú ─────────────────────────────────────── */
+    #menu {
+      background: var(--carbon2);
+    }
+
+    .menu-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .menu-tab {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid rgba(212,168,71,0.3);
+      border-radius: 100px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .menu-tab:hover, .menu-tab.active {
+      background: var(--ember);
+      border-color: var(--ember);
+      color: #fff;
+    }
+
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0;
+    }
+
+    .menu-item {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .menu-item-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .menu-item-col {
+      padding: 0 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .menu-item-col:last-child { border-right: none; }
+
+    /* ── Reseñas ──────────────────────────────────── */
+    #resenas {
+      background: var(--carbon);
+    }
+
+    .resenas-header { text-align: center; margin-bottom: 1rem; }
+
+    .rating-hero {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .rating-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin: 0.5rem 0 0.4rem;
+    }
+
+    .stars-row svg { fill: var(--gold); }
+
+    .rating-count {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .resenas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .resena-card {
+      background: var(--carbon3);
+      border: 1px solid rgba(212,168,71,0.1);
+      border-radius: var(--radius);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .resena-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--ember);
+      opacity: 0.2;
+      line-height: 1;
+    }
+
+    .resena-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .resena-stars svg { fill: var(--gold); }
+
+    .resena-text {
+      font-size: 0.95rem;
+      color: rgba(245,237,224,0.8);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .resena-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .resena-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(200,96,26,0.3);
+    }
+
+    .resena-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--cream);
+    }
+
+    .resena-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-left: auto;
+      opacity: 0.55;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    /* ── Ubicación ────────────────────────────────── */
+    #ubicacion {
+      background: var(--carbon2);
+    }
+
+    .ubicacion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .map-wrap {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 10px 50px rgba(0,0,0,0.4);
+      border: 1px solid rgba(200,96,26,0.2);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(30%) sepia(20%);
+    }
+
+    .info-block {
+      margin-bottom: 2.5rem;
+    }
+
+    .info-block h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .info-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+      color: rgba(245,237,224,0.8);
+    }
+
+    .info-line svg { flex-shrink: 0; margin-top: 3px; color: var(--ember); }
+
+    .hours-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.3rem 1.5rem;
+      font-size: 0.92rem;
+    }
+
+    .hours-day { color: var(--text-muted); }
+    .hours-time { color: var(--cream); }
+
+    /* ── Reservaciones ────────────────────────────── */
+    #reservaciones {
+      background: var(--carbon);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #reservaciones::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=60&auto=format&fit=crop') center/cover;
+      opacity: 0.06;
+    }
+
+    .reservaciones-wrap {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .reservaciones-info h2 { margin-bottom: 1rem; }
+
+    .reservaciones-info p {
+      color: rgba(245,237,224,0.7);
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .phone-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      transition: color var(--transition);
+      cursor: pointer;
+    }
+
+    .phone-link:hover { color: var(--gold2); }
+    .phone-link svg { color: var(--ember); }
+
+    .contact-form {
+      background: var(--carbon3);
+      border: 1px solid rgba(200,96,26,0.2);
+      border-radius: 2px;
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin-bottom: 1.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      transition: border-color var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--ember);
+    }
+
+    .form-group select option { background: var(--carbon3); }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--ember);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--ember2);
+      transform: translateY(-1px);
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      background: #0f0905;
+      border-top: 1px solid rgba(200,96,26,0.2);
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-brand .brand-tagline {
+      font-style: italic;
+      color: var(--ember);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+
+    .social-btn:hover {
+      border-color: var(--ember);
+      color: var(--ember);
+      background: rgba(200,96,26,0.1);
+    }
+
+    .footer-col h5 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+
+    .footer-col ul li a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+
+    .footer-col ul li a:hover { color: var(--cream); }
+
+    .footer-col p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(184,152,106,0.5);
+    }
+
+    /* ── Scroll animation ─────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 100ms; }
+    .reveal-delay-2 { transition-delay: 200ms; }
+    .reveal-delay-3 { transition-delay: 300ms; }
+    .reveal-delay-4 { transition-delay: 400ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-bg { transition: none; transform: none !important; }
+      @keyframes bounce { 0%, 100% { transform: translateX(-50%); } }
+    }
+
+    /* ── Responsive ───────────────────────────────── */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 5rem 1.25rem; }
+
+      .nav-links { display: none; }
+      .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+
+      .nosotros-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .nosotros-img-accent { width: 45%; right: -1rem; bottom: -1rem; }
+
+      .dish-card-featured { grid-column: span 1; }
+      .dish-card-featured img { aspect-ratio: 4/3; }
+
+      .ubicacion-grid { grid-template-columns: 1fr; }
+
+      .reservaciones-wrap { grid-template-columns: 1fr; gap: 3rem; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .footer-bottom { flex-direction: column; text-align: center; }
+
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+      .resenas-grid { grid-template-columns: 1fr; }
+
+      .menu-items { grid-template-columns: 1fr; }
+      .menu-item-col { padding: 0; border-right: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-logo-text { font-size: clamp(2.5rem, 14vw, 4.5rem); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════ -->
+  <nav id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a class="nav-logo" onclick="scrollTo('#hero')" aria-label="Restaurante San Carlos - Inicio">
+        San <span>Carlos</span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a onclick="scrollTo('#nosotros')">Nosotros</a></li>
+        <li><a onclick="scrollTo('#platillos')">Platillos</a></li>
+        <li><a onclick="scrollTo('#menu')">Menú</a></li>
+        <li><a onclick="scrollTo('#resenas')">Reseñas</a></li>
+        <li><a onclick="scrollTo('#ubicacion')">Ubicación</a></li>
+        <li><a class="nav-cta nav-cta-desktop" onclick="scrollTo('#reservaciones')">Reservar</a></li>
+      </ul>
+
+      <button class="hamburger" aria-label="Abrir menú" onclick="openMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menú de navegación">
+    <button class="mobile-close" onclick="closeMenu()" aria-label="Cerrar menú">&times;</button>
+    <a onclick="closeMenu(); scrollTo('#nosotros')">Nosotros</a>
+    <a onclick="closeMenu(); scrollTo('#platillos')">Platillos</a>
+    <a onclick="closeMenu(); scrollTo('#menu')">Menú</a>
+    <a onclick="closeMenu(); scrollTo('#resenas')">Reseñas</a>
+    <a onclick="closeMenu(); scrollTo('#ubicacion')">Ubicación</a>
+    <a onclick="closeMenu(); scrollTo('#reservaciones')" style="color: var(--gold)">Reservar Mesa</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section id="hero" role="banner">
+    <div class="hero-bg" role="img" aria-label="Carne asada al carbón, especialidad de San Carlos"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        4.6 estrellas · 6,302 reseñas en Google
+      </div>
+
+      <h1 class="hero-logo-text reveal reveal-delay-1">
+        Restaurante<br/><span>San Carlos</span>
+      </h1>
+
+      <p class="hero-sub reveal reveal-delay-2">"El sabor del norte de siempre."</p>
+
+      <div class="hero-actions reveal reveal-delay-3">
+        <a class="btn-primary" onclick="scrollTo('#reservaciones')" role="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Reservar Mesa
+        </a>
+        <a class="btn-outline" onclick="scrollTo('#menu')" role="button">
+          Ver Menú
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Descubrir</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       STATS BAR
+  ═══════════════════════════════════════════════ -->
+  <div id="stats" role="region" aria-label="Estadísticas del restaurante">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-value">4.6</div>
+        <div class="stat-label">Calificación Google</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-value">6,302</div>
+        <div class="stat-label">Reseñas verificadas</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-value">41k</div>
+        <div class="stat-label">Seguidores Facebook</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-value">+40</div>
+        <div class="stat-label">Años de tradición</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       NOSOTROS
+  ═══════════════════════════════════════════════ -->
+  <section id="nosotros" class="section" role="region" aria-labelledby="nosotros-title">
+    <div class="container">
+      <div class="nosotros-grid">
+        <!-- Images -->
+        <div class="nosotros-img-wrap reveal">
+          <img
+            class="nosotros-img-main"
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80&auto=format&fit=crop"
+            alt="Interior cálido del Restaurante San Carlos, ambiente rústico-elegante"
+            loading="lazy"
+          />
+          <img
+            class="nosotros-img-accent"
+            src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=400&q=80&auto=format&fit=crop"
+            alt="Carbón encendido, preparación tradicional"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- Text -->
+        <div class="nosotros-text">
+          <p class="section-label reveal">Nuestra historia</p>
+          <h2 class="section-title reveal reveal-delay-1" id="nosotros-title">
+            Más de cuatro décadas<br/><em>alimentando al norte.</em>
+          </h2>
+
+          <div class="ornament reveal reveal-delay-2" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="var(--ember)" opacity=".6"/>
+            </svg>
+          </div>
+
+          <p class="reveal reveal-delay-2">
+            Restaurante San Carlos nació en Monterrey con una misión sencilla: llevar a la mesa el sabor auténtico de la cocina regiomontana. Cabrito al pastor, carne asada al carbón, y los platillos que han definido la identidad culinaria del norte de México.
+          </p>
+          <p class="reveal reveal-delay-3">
+            Somos el lugar donde las familias celebran, los negocios se cierran y los regiomontanos regresan cada semana. Nuestra ubicación en Loma Larga nos convierte en punto de referencia de la ciudad.
+          </p>
+
+          <ul class="feature-list" aria-label="Características del restaurante">
+            <li class="reveal reveal-delay-1">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              Cabrito y carne asada al carbón, receta de siempre
+            </li>
+            <li class="reveal reveal-delay-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              Ambiente ideal para familia, grupos y negocios
+            </li>
+            <li class="reveal reveal-delay-3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              Abierto todos los días hasta las 11 PM
+            </li>
+            <li class="reveal reveal-delay-4">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+              Más de 6,300 reseñas positivas en Google
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       PLATILLOS INSIGNIA
+  ═══════════════════════════════════════════════ -->
+  <section id="platillos" class="section" role="region" aria-labelledby="platillos-title">
+    <div class="container">
+      <div class="platillos-header">
+        <p class="section-label reveal">Lo mejor de la cocina regiomontana</p>
+        <h2 class="section-title reveal reveal-delay-1" id="platillos-title">
+          Platillos <em>Insignia</em>
+        </h2>
+      </div>
+
+      <div class="platillos-grid">
+        <!-- Featured -->
+        <div class="dish-card dish-card-featured reveal">
+          <img
+            src="https://images.unsplash.com/photo-1558030006-450675393462?w=1200&q=80&auto=format&fit=crop"
+            alt="Cabrito al Pastor — platillo estrella del Restaurante San Carlos"
+            loading="lazy"
+          />
+          <div class="dish-overlay">
+            <span class="dish-tag">Especialidad de la casa</span>
+            <span class="dish-name">Cabrito al Pastor</span>
+          </div>
+        </div>
+
+        <!-- Other dishes -->
+        <div class="dish-card reveal reveal-delay-1">
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=80&auto=format&fit=crop"
+            alt="Tacos de Arrachera al carbón"
+            loading="lazy"
+          />
+          <div class="dish-overlay">
+            <span class="dish-tag">Carnes</span>
+            <span class="dish-name">Tacos de Arrachera</span>
+          </div>
+        </div>
+
+        <div class="dish-card reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1607247098731-fa58f54b8e13?w=700&q=80&auto=format&fit=crop"
+            alt="Chicharrón de Rib-eye crujiente"
+            loading="lazy"
+          />
+          <div class="dish-overlay">
+            <span class="dish-tag">Especialidades</span>
+            <span class="dish-name">Chicharrón de Rib-eye</span>
+          </div>
+        </div>
+
+        <div class="dish-card reveal reveal-delay-1">
+          <img
+            src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700&q=80&auto=format&fit=crop"
+            alt="Machacado con Huevo, desayuno clásico regiomontano"
+            loading="lazy"
+          />
+          <div class="dish-overlay">
+            <span class="dish-tag">Desayunos</span>
+            <span class="dish-name">Machacado con Huevo</span>
+          </div>
+        </div>
+
+        <div class="dish-card reveal reveal-delay-2">
+          <img
+            src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=700&q=80&auto=format&fit=crop"
+            alt="Sopa de Tortilla casera"
+            loading="lazy"
+          />
+          <div class="dish-overlay">
+            <span class="dish-tag">Sopas</span>
+            <span class="dish-name">Sopa de Tortilla</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       MENÚ
+  ═══════════════════════════════════════════════ -->
+  <section id="menu" class="section" role="region" aria-labelledby="menu-title">
+    <div class="container">
+      <div class="menu-header">
+        <p class="section-label reveal">Sabores del norte</p>
+        <h2 class="section-title reveal reveal-delay-1" id="menu-title">Nuestro <em>Menú</em></h2>
+      </div>
+
+      <div class="menu-tabs reveal" role="tablist" aria-label="Categorías del menú">
+        <button class="menu-tab active" role="tab" aria-selected="true" aria-controls="panel-carnes" onclick="switchTab('carnes', this)">Carnes</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-cabritos" onclick="switchTab('cabritos', this)">Cabritos</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-desayunos" onclick="switchTab('desayunos', this)">Desayunos</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-ensaladas" onclick="switchTab('ensaladas', this)">Ensaladas</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="panel-postres" onclick="switchTab('postres', this)">Postres</button>
+      </div>
+
+      <!-- Carnes -->
+      <div id="panel-carnes" class="menu-panel active" role="tabpanel">
+        <div class="menu-items">
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Tacos de Arrachera</div>
+                <div class="menu-item-desc">Arrachera marinada, asada al carbón. Tortilla de harina.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Chicharrón de Rib-eye</div>
+                <div class="menu-item-desc">Corte premium frito hasta lograr textura crujiente y jugosa.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Carne Asada al Carbón</div>
+                <div class="menu-item-desc">Corte de res, brasa de mezquite, acompañamiento completo.</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Mollejas al Carbón</div>
+                <div class="menu-item-desc">Mollejas tiernas asadas, limón y salsa verde.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Costilla de Res</div>
+                <div class="menu-item-desc">Costilla corte norteño, marinada y asada a fuego lento.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Riñones al Ajo</div>
+                <div class="menu-item-desc">Preparación tradicional regiomontana, acompañados de arroz.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabritos -->
+      <div id="panel-cabritos" class="menu-panel" role="tabpanel">
+        <div class="menu-items">
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Cabrito al Pastor</div>
+                <div class="menu-item-desc">Cabrito entero, asado lentamente al pastor. Nuestra especialidad.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Cabrito en Salsa</div>
+                <div class="menu-item-desc">Trozos de cabrito bañados en salsa de chiles norteños.</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Pierna de Cabrito</div>
+                <div class="menu-item-desc">Pierna tierna, asada al carbón. Porción individual.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Cabrito Combo (para 4)</div>
+                <div class="menu-item-desc">Cabrito completo para cuatro personas, con guarniciones.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desayunos -->
+      <div id="panel-desayunos" class="menu-panel" role="tabpanel">
+        <div class="menu-items">
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Machacado con Huevo</div>
+                <div class="menu-item-desc">Carne seca deshebrada, huevo, jitomate y cebolla. Con tortillas.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Chilaquiles Norteños</div>
+                <div class="menu-item-desc">Totopos bañados en salsa roja o verde, queso y crema.</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Huevos Rancheros</div>
+                <div class="menu-item-desc">Huevos sobre tortilla, salsa ranchera, frijoles negros.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Frijoles con Veneno</div>
+                <div class="menu-item-desc">Frijoles refritos con chorizo, tocino y chile serrano. Plato clásico.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ensaladas -->
+      <div id="panel-ensaladas" class="menu-panel" role="tabpanel">
+        <div class="menu-items">
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Barra de Ensaladas</div>
+                <div class="menu-item-desc">Variedad de ensaladas frescas y condimentos. Acceso ilimitado.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Ensalada de Nopal</div>
+                <div class="menu-item-desc">Nopal fresco, jitomate, cebolla morada, cilantro y limón.</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Sopa de Tortilla</div>
+                <div class="menu-item-desc">Caldo de tomate, tiras de tortilla, crema, queso y aguacate.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Crema de Elote</div>
+                <div class="menu-item-desc">Crema suave de maíz dulce, rajas de chile y epazote.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Postres -->
+      <div id="panel-postres" class="menu-panel" role="tabpanel">
+        <div class="menu-items">
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Pastel de Zanahoria</div>
+                <div class="menu-item-desc">Pastel húmedo de zanahoria con betún de queso crema. Hecho en casa.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Flan Napolitano</div>
+                <div class="menu-item-desc">Flan cremoso con caramelo, receta tradicional.</div>
+              </div>
+            </div>
+          </div>
+          <div class="menu-item-col">
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Arroz con Leche</div>
+                <div class="menu-item-desc">Arroz cremoso con canela y piloncillo. Postre del norte.</div>
+              </div>
+            </div>
+            <div class="menu-item">
+              <div>
+                <div class="menu-item-name">Cajeta con Queso</div>
+                <div class="menu-item-desc">Cajeta artesanal de Linares sobre queso panela.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       RESEÑAS
+  ═══════════════════════════════════════════════ -->
+  <section id="resenas" class="section" role="region" aria-labelledby="resenas-title">
+    <div class="container">
+      <div class="resenas-header">
+        <p class="section-label reveal">Lo que dicen nuestros clientes</p>
+        <h2 class="section-title reveal reveal-delay-1" id="resenas-title">Reseñas <em>Google</em></h2>
+      </div>
+
+      <div class="rating-hero reveal reveal-delay-2">
+        <div class="rating-big" aria-label="4.6 estrellas de calificación">4.6</div>
+        <div class="stars-row" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" style="opacity:0.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="rating-count">Basado en 6,302 reseñas verificadas de Google</p>
+      </div>
+
+      <div class="resenas-grid">
+        <!-- Review 1 -->
+        <article class="resena-card reveal">
+          <div class="resena-stars" aria-label="5 estrellas">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="resena-text">
+            "El mejor cabrito de Monterrey, sin duda. Llevamos años viniendo con la familia y nunca nos ha decepcionado. El ambiente es cálido, el servicio atento y la carne siempre perfecta al carbón. Un clásico regio que hay que conocer."
+          </p>
+          <div class="resena-author">
+            <img
+              class="resena-avatar"
+              src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&q=80&auto=format&fit=crop&crop=face"
+              alt="Foto de perfil de Rodrigo M."
+              loading="lazy"
+            />
+            <div>
+              <div class="resena-name">Rodrigo M.</div>
+              <div class="resena-date">Hace 2 semanas</div>
+            </div>
+            <span class="google-badge" aria-label="Reseña de Google">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 11.1H12v2.8h5.35C16.7 16.1 14.56 17.5 12 17.5c-3.04 0-5.5-2.46-5.5-5.5s2.46-5.5 5.5-5.5c1.35 0 2.58.49 3.53 1.3l2.1-2.1C16.2 4.3 14.23 3.5 12 3.5 7.31 3.5 3.5 7.31 3.5 12s3.81 8.5 8.5 8.5c4.85 0 8.28-3.4 8.28-8.2 0-.55-.06-1.08-.15-1.6z"/></svg>
+              Google
+            </span>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="resena-card reveal reveal-delay-1">
+          <div class="resena-stars" aria-label="5 estrellas">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="resena-text">
+            "Vine de visita a Monterrey y no podía irme sin probar el cabrito. San Carlos superó todas mis expectativas. El Chicharrón de Rib-eye es simplemente increíble. Servicio rápido aunque estaba lleno. Definitivamente regreso."
+          </p>
+          <div class="resena-author">
+            <img
+              class="resena-avatar"
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&auto=format&fit=crop&crop=face"
+              alt="Foto de perfil de Ana P."
+              loading="lazy"
+            />
+            <div>
+              <div class="resena-name">Ana P.</div>
+              <div class="resena-date">Hace 1 mes</div>
+            </div>
+            <span class="google-badge" aria-label="Reseña de Google">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 11.1H12v2.8h5.35C16.7 16.1 14.56 17.5 12 17.5c-3.04 0-5.5-2.46-5.5-5.5s2.46-5.5 5.5-5.5c1.35 0 2.58.49 3.53 1.3l2.1-2.1C16.2 4.3 14.23 3.5 12 3.5 7.31 3.5 3.5 7.31 3.5 12s3.81 8.5 8.5 8.5c4.85 0 8.28-3.4 8.28-8.2 0-.55-.06-1.08-.15-1.6z"/></svg>
+              Google
+            </span>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="resena-card reveal reveal-delay-2">
+          <div class="resena-stars" aria-label="4 estrellas">
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" style="opacity:.35"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="resena-text">
+            "Llevé a mis clientes a comer y quedaron fascinados. El ambiente es perfecto para reuniones de negocios: formal pero con ese calor del norte. Los Frijoles con Veneno de entrada son únicos. Ya los convirtí en mis clientes de San Carlos."
+          </p>
+          <div class="resena-author">
+            <img
+              class="resena-avatar"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&auto=format&fit=crop&crop=face"
+              alt="Foto de perfil de Carlos V."
+              loading="lazy"
+            />
+            <div>
+              <div class="resena-name">Carlos V.</div>
+              <div class="resena-date">Hace 3 semanas</div>
+            </div>
+            <span class="google-badge" aria-label="Reseña de Google">
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.35 11.1H12v2.8h5.35C16.7 16.1 14.56 17.5 12 17.5c-3.04 0-5.5-2.46-5.5-5.5s2.46-5.5 5.5-5.5c1.35 0 2.58.49 3.53 1.3l2.1-2.1C16.2 4.3 14.23 3.5 12 3.5 7.31 3.5 3.5 7.31 3.5 12s3.81 8.5 8.5 8.5c4.85 0 8.28-3.4 8.28-8.2 0-.55-.06-1.08-.15-1.6z"/></svg>
+              Google
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       UBICACIÓN Y HORARIOS
+  ═══════════════════════════════════════════════ -->
+  <section id="ubicacion" class="section" role="region" aria-labelledby="ubicacion-title">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:4rem;">
+        <p class="section-label reveal">Encuéntranos</p>
+        <h2 class="section-title reveal reveal-delay-1" id="ubicacion-title">
+          Ubicación & <em>Horarios</em>
+        </h2>
+      </div>
+
+      <div class="ubicacion-grid">
+        <!-- Map -->
+        <div class="map-wrap reveal">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3595.4!2d-100.3352!3d25.6716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8662bf3ef2a20001%3A0x9999999999999999!2sAv.%20Ignacio%20Morones%20Prieto%202803%20Pte%2C%20Loma%20Larga%2C%2064710%20Monterrey%2C%20N.L.!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+            title="Ubicación Restaurante San Carlos en Google Maps"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <!-- Info -->
+        <div class="reveal reveal-delay-1">
+          <div class="info-block">
+            <h4>Dirección</h4>
+            <div class="info-line">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Av. Ignacio Morones Prieto 2803 Pte,<br/>Loma Larga, Monterrey, N.L. 64710</span>
+            </div>
+            <a
+              href="https://maps.google.com/?q=Restaurante+San+Carlos+Monterrey"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+              style="display:inline-flex; margin-top:1rem; font-size:0.78rem; padding:0.6rem 1.25rem;"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              Abrir en Google Maps
+            </a>
+          </div>
+
+          <div class="info-block">
+            <h4>Horarios</h4>
+            <div class="hours-grid" role="table" aria-label="Horarios de atención">
+              <span class="hours-day" role="cell">Lunes — Viernes</span>
+              <span class="hours-time" role="cell">8:00 AM – 11:00 PM</span>
+              <span class="hours-day" role="cell">Sábado</span>
+              <span class="hours-time" role="cell">8:00 AM – 11:00 PM</span>
+              <span class="hours-day" role="cell">Domingo</span>
+              <span class="hours-time" role="cell">8:00 AM – 11:00 PM</span>
+            </div>
+            <p style="margin-top:0.75rem; font-size:0.82rem; color:var(--ember); font-weight:700;">
+              Abierto todos los días del año
+            </p>
+          </div>
+
+          <div class="info-block">
+            <h4>Contacto</h4>
+            <div class="info-line">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.2 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.86-.87a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+              <a href="tel:+5281 8344 4114" style="color:inherit;">81 8344 4114</a>
+            </div>
+            <div class="info-line">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2 4 12 13 22 4"/></svg>
+              <a href="mailto:ventas@restaurantesancarlos.com" style="color:inherit;">ventas@restaurantesancarlos.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       RESERVACIONES
+  ═══════════════════════════════════════════════ -->
+  <section id="reservaciones" class="section" role="region" aria-labelledby="reservaciones-title">
+    <div class="container">
+      <div class="reservaciones-wrap">
+        <!-- Info side -->
+        <div class="reservaciones-info">
+          <p class="section-label reveal">Haz tu reservación</p>
+          <h2 class="section-title reveal reveal-delay-1" id="reservaciones-title">
+            Reserva tu<br/><em>Mesa</em>
+          </h2>
+          <p class="reveal reveal-delay-2">
+            Para grupos grandes, eventos especiales o simplemente asegurarte tu lugar, contáctanos directamente o llena el formulario.
+          </p>
+          <div class="reveal reveal-delay-2">
+            <a href="tel:+5281 8344 4114" class="phone-link" aria-label="Llamar al restaurante">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.2 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.86-.87a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+              81 8344 4114
+            </a>
+            <a href="tel:+5281 2415 3723" class="phone-link" aria-label="Llamar al restaurante número 2">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.58 3.2 2 2 0 0 1 3.54 1h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l.86-.87a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+              +52 1 81 2415 3723
+            </a>
+          </div>
+          <div class="ornament reveal reveal-delay-3" aria-hidden="true" style="max-width:280px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="var(--ember)" stroke-width="1.5" opacity=".5"/>
+              <path d="M12 6v6l4 2" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="reveal reveal-delay-3" style="font-size:0.88rem; color:var(--text-muted);">
+            Servicio de Lunes a Domingo de 8:00 AM a 11:00 PM.<br/>
+            También puedes escribirnos a<br/>
+            <a href="mailto:ventas@restaurantesancarlos.com" style="color:var(--ember);">ventas@restaurantesancarlos.com</a>
+          </p>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form reveal reveal-delay-1">
+          <h3 class="form-title">Solicitar Reservación</h3>
+          <form
+            action="mailto:ventas@restaurantesancarlos.com"
+            method="get"
+            enctype="text/plain"
+            novalidate
+            onsubmit="handleSubmit(event)"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name" />
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="81 XXXX XXXX" autocomplete="tel" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fecha">Fecha deseada</label>
+                <input type="date" id="fecha" name="fecha" />
+              </div>
+              <div class="form-group">
+                <label for="personas">Número de personas</label>
+                <select id="personas" name="personas">
+                  <option value="">Seleccionar</option>
+                  <option>1 – 2 personas</option>
+                  <option>3 – 4 personas</option>
+                  <option>5 – 8 personas</option>
+                  <option>9 – 15 personas</option>
+                  <option>Grupo grande (15+)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Comentarios o solicitudes especiales</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Ocasión especial, preferencias, alergias..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              Enviar Solicitud de Reservación
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="brand-name">Restaurante San Carlos</div>
+        <div class="brand-tagline">El sabor del norte de siempre.</div>
+        <p>
+          Cocina regiomontana auténtica en el corazón de Monterrey. Cabrito al pastor, carne asada al carbón y los platillos que definen el norte de México desde hace más de cuatro décadas.
+        </p>
+        <div class="social-row" aria-label="Redes sociales">
+          <!-- Facebook -->
+          <a
+            href="https://facebook.com/sancarlosrestaurante"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Seguirnos en Facebook"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <!-- WhatsApp -->
+          <a
+            href="https://wa.me/5218124153723"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Contactar por WhatsApp"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0 0 20.885 3.49"/></svg>
+          </a>
+          <!-- Google Maps -->
+          <a
+            href="https://maps.google.com/?q=Restaurante+San+Carlos+Monterrey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-btn"
+            aria-label="Ver en Google Maps"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a onclick="scrollTo('#nosotros')">Nosotros</a></li>
+          <li><a onclick="scrollTo('#platillos')">Platillos Insignia</a></li>
+          <li><a onclick="scrollTo('#menu')">Menú</a></li>
+          <li><a onclick="scrollTo('#resenas')">Reseñas</a></li>
+          <li><a onclick="scrollTo('#ubicacion')">Ubicación</a></li>
+          <li><a onclick="scrollTo('#reservaciones')">Reservaciones</a></li>
+        </ul>
+      </div>
+
+      <!-- Hours -->
+      <div class="footer-col">
+        <h5>Horarios</h5>
+        <p>Abierto todos los días</p>
+        <p style="color:var(--ember); font-weight:700; margin-top:0.5rem;">8:00 AM – 11:00 PM</p>
+      </div>
+
+      <!-- Contact -->
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <p><a href="tel:+5281 8344 4114" style="transition:color 200ms ease;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color=''">81 8344 4114</a></p>
+        <p style="margin-top:0.4rem;"><a href="tel:+5218124153723" style="transition:color 200ms ease;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color=''">+52 1 81 2415 3723</a></p>
+        <p style="margin-top:0.75rem; word-break:break-all;"><a href="mailto:ventas@restaurantesancarlos.com" style="transition:color 200ms ease;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color=''">ventas@restaurantesancarlos.com</a></p>
+        <p style="margin-top:0.75rem; font-size:0.82rem; line-height:1.6;">Av. Morones Prieto 2803 Pte,<br/>Loma Larga, Monterrey, N.L.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 Restaurante San Carlos. Todos los derechos reservados.</p>
+      <p>Monterrey, Nuevo León, México</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════ -->
+  <script>
+    // Smooth scroll helper
+    function scrollTo(selector) {
+      const el = document.querySelector(selector);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Mobile menu
+    function openMenu() {
+      document.getElementById('mobileMenu').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close mobile menu on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    // Hero parallax bg load
+    const hero = document.getElementById('hero');
+    window.addEventListener('load', () => {
+      setTimeout(() => hero.classList.add('loaded'), 100);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach(el => observer.observe(el));
+
+    // Menu tabs
+    function switchTab(tabId, btn) {
+      // Deactivate all
+      document.querySelectorAll('.menu-tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+
+      // Activate selected
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const panel = document.getElementById('panel-' + tabId);
+      if (panel) panel.classList.add('active');
+    }
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      const nombre = e.target.querySelector('#nombre').value.trim();
+
+      if (!nombre) {
+        e.target.querySelector('#nombre').focus();
+        return;
+      }
+
+      btn.textContent = '¡Solicitud enviada! Te contactamos pronto.';
+      btn.style.background = 'var(--gold)';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        e.target.reset();
+        btn.textContent = 'Enviar Solicitud de Reservación';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    }
+  </script>
+
+</body>
+</html>
